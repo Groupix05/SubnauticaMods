@@ -6,7 +6,7 @@ using System.Reflection;
 
 namespace MagnetBoots
 {
-    [BepInPlugin("com.mikjaw.subnautica.magnetboots.mod", "MagnetBoots", "2.0.0")]
+    [BepInPlugin("com.mikjaw.subnautica.magnetboots.mod", "MagnetBoots", "2.0.2")]
     [BepInDependency(VehicleFramework.PluginInfo.PLUGIN_GUID, VehicleFramework.PluginInfo.PLUGIN_VERSION)]
     [BepInDependency(Nautilus.PluginInfo.PLUGIN_GUID)]
     public class MainPatcher : BaseUnityPlugin

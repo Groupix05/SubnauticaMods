@@ -5,7 +5,7 @@ namespace RollControl
 {
     public partial class ScubaRollController : MonoBehaviour
     {
-        public bool isRollEnabled = MainPatcher.RCConfig.IsScubaRollDefaultEnabled;
+        public bool isRollEnabled = false;
         public Player player = null;
 
         private MainCameraControl _CamControl = MainCameraControl.main;
@@ -81,12 +81,14 @@ namespace RollControl
         private bool isSpeedingUpCCW = false;
         private float fuel = 0;
         private float rollMagnitude = 0;
+        private Vector2 pendingLookDelta = Vector2.zero;
 
         private static readonly float MAX_FUEL = 100f;
         private static readonly float MIN_FUEL = 0f;
         private static readonly float SLOW_FUEL_STEP = 10f;
         private static readonly float ACCEL_FUEL_STEP = 25f;
-        private static readonly float SCALING_FACTOR = 4f;
+        private static readonly float SCALING_FACTOR = 2f;
+        private static readonly float MOUSE_LOOK_GAIN = 2f;
 
         public void ResetRotsForStartRoll()
         {
@@ -155,6 +157,12 @@ namespace RollControl
             swimstate = DetermineSwimState();
             CheckForUserToggleInput();
             HandleSwimStateChange(lastSwimState);
+            if (IsActuallyScubaRolling && AvatarInputHandler.main.IsEnabled())
+            {
+                pendingLookDelta += GameInput.GetLookDelta();
+                ApplyMouseLook(pendingLookDelta);
+            }
+            pendingLookDelta = Vector2.zero;
         }
         private void HandleSwimStateChange(SwimState lastSwimState)
         {
@@ -168,7 +176,11 @@ namespace RollControl
                     // remind the user that scuba roll is enabled, show them the toggle key
                     if (MainPatcher.RCConfig.IsScubaHinting)
                     {
+#if BZ
                         Logger.Output("Scuba Roll is ON. Toggle with " + MainPatcher.RCConfig.ToggleRollKey);
+#elif SN1
+                        Logger.Output($"Scuba Roll is ON. Toggle with {MainPatcher.Instance.ToggleRollKey}");
+#endif
                     }
                     SetupForScubaRollOnceAtStart();
                 }
@@ -217,21 +229,29 @@ namespace RollControl
         {
             if (IsAbleToToggleScubaRolling)
             {
+#if BZ
                 if (Input.GetKeyDown(MainPatcher.RCConfig.ToggleRollKey))
+#elif SN1
+                if (GameInput.GetButtonDown(MainPatcher.Instance.ToggleRollKey))
+#endif
                 {
-                    if (isRollEnabled)
-                    {
-                        isRollEnabled = false;
-                        ResetForEndRoll();
-                        SetupEndingScubaRollOnceAtExit();
-                    }
-                    else
-                    {
-                        ResetForStartRoll(null);
-                        isRollEnabled = true;
-                        SetupForScubaRollOnceAtStart();
-                    }
+                    ToggleScubaRoll();
                 }
+            }
+        }
+        internal void ToggleScubaRoll()
+        {
+            if (isRollEnabled)
+            {
+                isRollEnabled = false;
+                ResetForEndRoll();
+                SetupEndingScubaRollOnceAtExit();
+            }
+            else
+            {
+                ResetForStartRoll(null);
+                isRollEnabled = true;
+                SetupForScubaRollOnceAtStart();
             }
         }
         private IEnumerator PauseCameraOneFrame()
@@ -263,7 +283,6 @@ namespace RollControl
             if (IsActuallyScubaRolling && AvatarInputHandler.main.IsEnabled())
             {
                 CamControl.transform.localRotation = Quaternion.identity;
-                PhysicsMouseLook();
                 SetupScubaRoll();
                 ExecuteScubaRoll();
             }
@@ -330,11 +349,11 @@ namespace RollControl
             isSpeedingUpCW = false;
             isSpeedingUpCCW = false;
         }
-        public void PhysicsMouseLook()
+        private void ApplyMouseLook(Vector2 offset)
         {
-            Vector2 offset = GameInput.GetLookDelta();
+            bool isGamepad = GameInput.IsPrimaryDeviceGamepad();
             float scalar;
-            if(GameInput.IsPrimaryDeviceGamepad())
+            if(isGamepad)
             {
                 scalar = MainPatcher.RCConfig.ScubaPadSensitivity;
             }
@@ -342,12 +361,19 @@ namespace RollControl
             {
                 scalar = MainPatcher.RCConfig.ScubaMouseSensitivity;
             }
-            player.rigidBody.AddTorque(scalar / 100f * SCALING_FACTOR * player.transform.up * offset.x, ForceMode.VelocityChange);
-            player.rigidBody.AddTorque(scalar / 100f * SCALING_FACTOR * player.transform.right * -offset.y, ForceMode.VelocityChange);
-
+            float gain = isGamepad ? 1f : MOUSE_LOOK_GAIN;
+            float rotationScale = gain * scalar / 100f * SCALING_FACTOR * Mathf.Rad2Deg * Time.deltaTime;
+            float yaw = offset.x * rotationScale;
+            float pitch = -offset.y * rotationScale;
+            Quaternion targetRotation =
+                Quaternion.AngleAxis(yaw, player.transform.up) *
+                Quaternion.AngleAxis(pitch, player.transform.right) *
+                player.rigidBody.rotation;
+            player.rigidBody.MoveRotation(targetRotation);
         }
         public void SetupScubaRoll()
         {
+#if BZ
             bool portUp = Input.GetKeyUp(MainPatcher.RCConfig.RollPortKey);
             bool portHeld = Input.GetKey(MainPatcher.RCConfig.RollPortKey);
             bool portDown = Input.GetKeyDown(MainPatcher.RCConfig.RollPortKey);
@@ -355,7 +381,15 @@ namespace RollControl
             bool starUp = Input.GetKeyUp(MainPatcher.RCConfig.RollStarboardKey);
             bool starHeld = Input.GetKey(MainPatcher.RCConfig.RollStarboardKey);
             bool starDown = Input.GetKeyDown(MainPatcher.RCConfig.RollStarboardKey);
+#elif SN1
+            bool portUp = GameInput.GetButtonUp(MainPatcher.Instance.RollPortKey);
+            bool portHeld = GameInput.GetButtonHeld(MainPatcher.Instance.RollPortKey);
+            bool portDown = GameInput.GetButtonDown(MainPatcher.Instance.RollPortKey);
 
+            bool starUp = GameInput.GetButtonUp(MainPatcher.Instance.RollStarboardKey);
+            bool starHeld = GameInput.GetButtonHeld(MainPatcher.Instance.RollStarboardKey);
+            bool starDown = GameInput.GetButtonDown(MainPatcher.Instance.RollStarboardKey);
+#endif
             if ((portDown || portHeld) && !(starDown || starHeld))
             {
                 StartScubaRoll(true);
