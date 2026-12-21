@@ -1,5 +1,7 @@
 ﻿{
     "SonarModule": "Sonar Module",
-    "Tooltip_SonarModule": "A dedicated system for detecting and displaying topographical data on the HUD."
+    "Tooltip_SonarModule": "A dedicated system for detecting and displaying topographical data on the HUD.",
+
+    "Node_CyclopsMenu": "More Cyclops Upgrades"
 }
 

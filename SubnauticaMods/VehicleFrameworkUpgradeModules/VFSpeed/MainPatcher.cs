@@ -18,15 +18,15 @@ namespace VFSpeed
 
             config = OptionsPanelHandler.RegisterModOptions<SpeedOptions>();
             var mk1 = new SpeedModuleMk1();
-            var tt1 = VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(mk1);
+            var tt1 = VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(mk1);
 
             var mk2 = new SpeedModuleMk2();
             mk2.ExtendRecipe(tt1);
-            var tt2 = VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(mk2);
+            var tt2 = VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(mk2);
 
             var mk3 = new SpeedModuleMk3();
             mk3.ExtendRecipe(tt2);
-            var tt3 = VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(mk3);
+            var tt3 = VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(mk3);
 
             if (config.vanillaFabricator)
             {
@@ -36,51 +36,46 @@ namespace VFSpeed
                 //mk1
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    mk1.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
-                );
-                CraftTreeHandler.AddCraftingNode(
-                    CraftTree.Type.SeamothUpgrades,
-                    mk1.TechTypes.forExosuit,
-                    new string[] { "ExosuitModules" }
+                    mk1.TechType,
+                    new string[] { "CommonModules" }
                 );
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.CyclopsFabricator,
-                    mk1.TechTypes.forCyclops,
+                    mk1.TechType,
                     new string[] { "CyclopsMenu" }
                 );
 
                 //mk2
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk2.TechTypes.forSeamoth,
+                    mk2.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk2.TechTypes.forExosuit,
+                    mk2.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk2.TechTypes.forCyclops,
+                    mk2.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
 
                 //mk3
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk3.TechTypes.forSeamoth,
+                    mk3.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk3.TechTypes.forExosuit,
+                    mk3.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.Workbench,
-                    mk3.TechTypes.forCyclops,
+                    mk3.TechType,
                     new string[] { "SpeedModulesMenu" }
                 );
             }

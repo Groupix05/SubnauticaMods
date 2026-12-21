@@ -1,5 +1,7 @@
 ﻿{
     "NanoWeaveBarrier": "Nano-Weave Barrier",
-    "Tooltip_NanoWeaveBarrier": "Employs nanotechnology to weave an ultra-durable mesh, reinforcing the sub's exterior against environmental hazards."
+    "Tooltip_NanoWeaveBarrier": "Employs nanotechnology to weave an ultra-durable mesh, reinforcing the sub's exterior against environmental hazards.",
+
+    "Node_CyclopsMenu": "More Cyclops Upgrades"
 }
 

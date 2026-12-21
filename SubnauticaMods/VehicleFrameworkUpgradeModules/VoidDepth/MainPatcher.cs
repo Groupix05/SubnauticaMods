@@ -14,25 +14,20 @@ namespace VoidDepth
             LanguageHandler.RegisterLocalizationFolder();
             MyConfig = OptionsPanelHandler.RegisterModOptions<Config>();
             VoidDepth module = new VoidDepth();
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(module);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(module);
             var harmony = new HarmonyLib.Harmony(pluginGUID);
             harmony.PatchAll();
             if (MyConfig.vanillaFabricator)
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
-                );
-                CraftTreeHandler.AddCraftingNode(
-                    CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forExosuit,
-                    new string[] { "ExosuitModules" }
+                    module.TechType,
+                    new string[] { "CommonModules" }
                 );
                 CraftTreeHandler.AddTabNode(CraftTree.Type.CyclopsFabricator, "CyclopsMenu", Language.main.Get("Node_CyclopsMenu"), SpriteManager.Get(TechType.Cyclops));
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.CyclopsFabricator,
-                    module.TechTypes.forCyclops,
+                    module.TechType,
                     new string[] { "CyclopsMenu" }
                 );
             }

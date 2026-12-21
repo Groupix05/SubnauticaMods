@@ -5,7 +5,6 @@ using Nautilus.Handlers;
 using Nautilus.Json;
 using Nautilus.Options.Attributes;
 using UnityEngine;
-using HarmonyLib;
 using VehicleFramework.Admin;
 
 namespace VFScannerArm
@@ -29,16 +28,16 @@ namespace VFScannerArm
         {
             UWE.CoroutineHost.StartCoroutine(GetOriginalScannerTool());
             var vfscannerarm = new VFScannerArm();
-            UpgradeTechTypes scannerArmTT = UpgradeRegistrar.RegisterUpgrade(vfscannerarm);
+            TechType scannerArmTT = UpgradeRegistrar.RegisterVFUpgrade(vfscannerarm);
             TaskResult<GameObject> armRequest = new TaskResult<GameObject>();
             yield return UWE.CoroutineHost.StartCoroutine(vfscannerarm.GetArmPrefab(armRequest));
             GameObject armPrefab = armRequest.Get();
-            FragmentUtils.RegisterScannerArmFragment(scannerArmTT.forModVehicle, armPrefab);
+            FragmentUtils.RegisterScannerArmFragment(scannerArmTT, armPrefab);
             if (ScannerConfig.vanillaFabricator)
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    vfscannerarm.TechTypes.forExosuit,
+                    vfscannerarm.TechType,
                     new string[] { "ExosuitModules" }
                 );
             }

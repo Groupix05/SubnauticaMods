@@ -20,7 +20,7 @@ namespace DroneRange
                 skipSeamoth = true,
                 skipExosuit = true
             };
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(new DroneRangeUpgrade(), compat);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(new DroneRangeUpgrade(), compat);
         }
 
         internal static Config MyConfig { get; private set; }

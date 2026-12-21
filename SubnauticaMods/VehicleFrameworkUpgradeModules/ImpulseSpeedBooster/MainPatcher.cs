@@ -33,20 +33,15 @@ namespace ImpulseSpeedBooster
         {
             LanguageHandler.RegisterLocalizationFolder();
             ImpulseSpeedBooster module = new ImpulseSpeedBooster();
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(module);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(module);
             SpeedConfig.RegisterOptions();
             ImpulseConfig = OptionsPanelHandler.RegisterModOptions<ImpulseSpeedConfig>();
             if (ImpulseConfig.vanillaFabricator)
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
-                );
-                CraftTreeHandler.AddCraftingNode(
-                    CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forExosuit,
-                    new string[] { "ExosuitModules" }
+                    module.TechType,
+                    new string[] { "CommonModules" }
                 );
             }
         }

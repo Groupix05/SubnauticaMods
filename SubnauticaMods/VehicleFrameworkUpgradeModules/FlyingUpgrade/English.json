@@ -1,5 +1,7 @@
 ﻿{
     "FlightModule": "Flight Module",
-    "Tooltip_FlightModule": "Allows the upgraded vehicle to take flight."
+    "Tooltip_FlightModule": "Allows the upgraded vehicle to take flight.",
+
+    "Node_CyclopsMenu": "More Cyclops Upgrades"
 }
 

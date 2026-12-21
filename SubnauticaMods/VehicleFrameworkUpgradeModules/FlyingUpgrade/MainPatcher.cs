@@ -24,7 +24,7 @@ namespace FlightModule
                 skipSeamoth = false
             };
             FlightModule module = new FlightModule();
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(module, compat);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(module, compat);
             new HarmonyLib.Harmony(PLUGIN_GUID).PatchAll();
 
             FlightConfig = OptionsPanelHandler.RegisterModOptions<FlightModuleConfig>();
@@ -32,13 +32,13 @@ namespace FlightModule
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
+                    module.TechType,
+                    new string[] { "CommonModules" }
                 );
                 CraftTreeHandler.AddTabNode(CraftTree.Type.CyclopsFabricator, "CyclopsMenu", Language.main.Get("Node_CyclopsMenu"), SpriteManager.Get(TechType.Cyclops));
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.CyclopsFabricator,
-                    module.TechTypes.forCyclops,
+                    module.TechType,
                     new string[] { "CyclopsMenu" }
                 );
             }

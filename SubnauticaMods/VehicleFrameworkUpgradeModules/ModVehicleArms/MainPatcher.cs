@@ -21,7 +21,7 @@ namespace VFDrillArm
                 skipSeamoth = true,
                 skipExosuit = !MyConfig.isPrawnArm
             };
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(new VFDrillArm(), compat);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(new VFDrillArm(), compat);
             var harmony = new Harmony("com.mikjaw.subnautica.vfdrillarm.mod");
             harmony.PatchAll();
         }

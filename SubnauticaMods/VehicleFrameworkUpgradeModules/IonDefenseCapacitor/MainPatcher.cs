@@ -15,19 +15,14 @@ namespace IonDefenseCapacitor
         {
             LanguageHandler.RegisterLocalizationFolder();
             IonDefenseCapacitor module = new IonDefenseCapacitor();
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(module);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(module);
             IonDefenseConfig = OptionsPanelHandler.RegisterModOptions<IonDefenseCapacitorConfig>();
             if (IonDefenseConfig.vanillaFabricator)
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
-                );
-                CraftTreeHandler.AddCraftingNode(
-                    CraftTree.Type.SeamothUpgrades,
-                    module.TechTypes.forExosuit,
-                    new string[] { "ExosuitModules" }
+                    module.TechType,
+                    new string[] { "CommonModules" }
                 );
             }
         }

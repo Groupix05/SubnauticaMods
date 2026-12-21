@@ -23,19 +23,14 @@ namespace MagnetBoots
                 skipSeamoth = false
             };
             MagnetBootsModule MagnetModule = new MagnetBootsModule();
-            VehicleFramework.Admin.UpgradeRegistrar.RegisterUpgrade(MagnetModule, compat);
+            VehicleFramework.Admin.UpgradeRegistrar.RegisterVFUpgrade(MagnetModule, compat);
             MagnetConfig = OptionsPanelHandler.RegisterModOptions<MagnetBootsConfig>();
             if (MagnetConfig.vanillaFabricator)
             {
                 CraftTreeHandler.AddCraftingNode(
                     CraftTree.Type.SeamothUpgrades,
-                    MagnetModule.TechTypes.forSeamoth,
-                    new string[] { "SeamothModules" }
-                );
-                CraftTreeHandler.AddCraftingNode(
-                    CraftTree.Type.SeamothUpgrades,
-                    MagnetModule.TechTypes.forExosuit,
-                    new string[] { "ExosuitModules" }
+                    MagnetModule.TechType,
+                    new string[] { "CommonModules" }
                 );
             }
         }
